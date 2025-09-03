@@ -48,8 +48,10 @@ Asopalav is a Django-based shopping experience with categories, product browsing
   - Graceful handling of common states (already logged in, invalid input, etc.).
   - Uses Django’s built-in auth and CSRF protections for secure handling of credentials.
 ```
+## Signup Page
 ![Signup Page](docs/images/Asopalav_Signup.png)
 
+## Login Page
 ![Login Page](docs/images/Asopalav_Login.png)
 
 
@@ -73,8 +75,10 @@ Asopalav is a Django-based shopping experience with categories, product browsing
   - Mobile-optimized behavior (tap targets, wrap/scroll) for easy one-handed browsing.
   - Clear empty-state and feedback patterns when a category has no products or filters remove all results.
 ```
+## Home Page
 ![Home Page](docs/images/Asopalav_HomePage.png)
 
+## Categories
 ![Categories](docs/images/Asopalav_CategoryPage.png)
 
 
@@ -101,6 +105,7 @@ Asopalav is a Django-based shopping experience with categories, product browsing
   - Related/recommended products to encourage discovery.
   - SEO-friendly metadata and breadcrumbs for navigation and indexing.
 ```
+## Product Page
 ![Product Page](docs/images/Asopalav_ProductPage1.png)
 
 - Search suggestions (AJAX) on the home page
@@ -148,6 +153,7 @@ Asopalav is a Django-based shopping experience with categories, product browsing
   - Clear empty state with a prompt to continue shopping.
   - Fast interactions with minimal page reloads and consistent feedback messages.
 ```
+## Wishlist Page
 ![Wishlist Page](docs/images/Asopalav_Wishlist.png)
 
 
@@ -170,8 +176,10 @@ Asopalav is a Django-based shopping experience with categories, product browsing
   - Creates an order record and returns a confirmation page upon success.
   - Requires authentication to complete checkout for order history and tracking.
 ```
+## Cart Page
 ![Cart Page](docs/images/Asopalav_Cart.png)
 
+## Payment Page
 ![Payment Page](docs/images/Asopalav_Payment.png)
 
 - Orders and history
@@ -229,6 +237,7 @@ Asopalav is a Django-based shopping experience with categories, product browsing
   - Clean, responsive layout with clear empty states when no data is available.
   - Consistent styling and navigation with the rest of the site.
 ```
+## Profile Page
 ![Profile Page](docs/images/Asopalav_Profile.png)
 
 - Admin dashboard (for staff)
@@ -261,12 +270,16 @@ Asopalav is a Django-based shopping experience with categories, product browsing
   - CSRF protection, permission checks, and audit-friendly changes.
   - Admin navbar hides customer-only links (e.g., Services, Wishlist) for a focused workspace.
 ```
+## Admin Dashboard
 ![Admin Dashboard](docs/images/Asopalav_AdminDashboard.png)
 
+## Add Category Page
 ![Add Category Page](docs/images/Asopalav_AddCategory.png)
 
+## Add Product Page
 ![Add Product Page](docs/images/Asopalav_AddProduct.png)
 
+## Remove Category Page
 ![Remove Category Page](docs/images/Asopalav_RemoveCategory.png)
 
 - Home Service flow (request, selection, summary)
@@ -298,8 +311,10 @@ Asopalav is a Django-based shopping experience with categories, product browsing
   - Minimal page reloads; consistent messaging for errors and empty states.
   - Authenticated context ties the request to the user for later tracking.
 ```
+## Home Service Page
 ![Home Service Page](docs/images/Asopalav_HomeService.png)
 
+## Selected Product Page
 ![Selected Product Page](docs/images/Asopalav_SelectedProduct.png)
 
 
