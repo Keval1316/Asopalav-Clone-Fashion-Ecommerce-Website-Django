@@ -1,0 +1,20 @@
+
+{% extends "asopalavapp/home.html" %}
+    {% block homeService %}{% endblock homeService %}
+    {% block content %} 
+      <div class="container mt-5">
+      <h2 class="text-center mb-4 maintext">Select a Product Category</h2>
+      <div class="row">
+        {% for category in categories %}
+        <div class="col-md-3 col-sm-6 text-center">
+            <a href="{% url 'home_service_products' category.id %}">
+                <img src="{{ category.image.url }}" alt="{{ category.name }}" class="img-fluid mb-3 mt-3" style="height: 500px; object-fit: cover; border-radius:5px">
+                <h5 class="subtext">{{ category.name }}</h5>
+            </a>
+        </div>
+        {% endfor %}
+      </div>
+      </div>
+    {% endblock content %}
+
+  

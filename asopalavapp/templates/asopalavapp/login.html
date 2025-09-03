@@ -1,0 +1,35 @@
+{% extends "asopalavapp/home.html" %}
+
+{% block title %}Login{% endblock %}
+{% block searchbar %}{% endblock %}
+{% block menu %}{% endblock %}
+{% block homeService %}{% endblock homeService %}
+{% block content %}
+<section class="auth-wrapper d-flex align-items-center justify-content-center py-5">
+  <div class="card shadow border-0 auth-card p-4 p-md-5">
+    <div class="card-body p-0">
+      <div class="text-center mb-3">
+        <h4 class="mb-1">Welcome back</h4>
+        <p class="text-muted small mb-0">Sign in to continue</p>
+      </div>
+      <form method="POST" novalidate>
+        {% csrf_token %}
+        <div class="mb-2">
+          <label for="id_username" class="form-label small mb-1">Username</label>
+          <input type="text" name="username" id="id_username" class="form-control form-control-sm" placeholder="Enter your username" autocomplete="username" required>
+        </div>
+        <div class="mb-2">
+          <label for="id_password" class="form-label small mb-1">Password</label>
+          <input type="password" name="password" id="id_password" class="form-control form-control-sm" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-dark btn-sm">Login</button>
+        </div>
+      </form>
+      <p class="text-center mt-3 mb-0">
+        Don't have an account? <a href="{% url 'signup' %}">Sign up here</a>.
+      </p>
+    </div>
+  </div>
+  </section>
+{% endblock %}

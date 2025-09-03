@@ -1,0 +1,45 @@
+<!-- myapp/templates/asopalavapp/checkout.html -->
+{% extends "asopalavapp/home.html" %}
+{% block homeService %}{% endblock homeService %}
+{% block content %}
+
+{% if items %}
+    <div class="container my-5">
+        <h2 class="text-center maintext">Checkout</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Size</th>
+                      <th>Quantity</th>
+                      <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                  {% for item in items %}
+                  <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.size }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.product.price }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="text-end">
+          <h4>Total: ₹{{ total }}</h4>
+          <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-dark">Proceed to Payment</button>
+          </form>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-center text-danger">No Items For Checkout !</p>
+    {% endif %} 
+
+
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "asopalavapp/home.html" %}
+    {% block homeService %}{% endblock homeService %}
+    {% block content %} 
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item text-dark"><a href="{% url "home" %}">HOME</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{category.name}}</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Products Section -->
+    <div class="container py-5">
+        <h3 class="mb-4 maintext">{{category.name}}</h3>
+        <div class="row">
+            {% for product in products %}
+            <div class="col-md-3 mb-4">
+            
+                <div class="card">
+                    <a href="{% url 'product_detail' product.id %}">
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 500px; object-fit: cover;">
+                    </a>
+                    <div class="card-body text-center" style="text-decoration: none; color: black;">
+                        <h5 class="card-title text-truncate subtext" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block;">
+                            {{ product.name }}
+                        </h5>
+                        <p class="card-text">₹{{ product.price }}</p>
+                    </div>
+                </div>
+                
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endblock content %}

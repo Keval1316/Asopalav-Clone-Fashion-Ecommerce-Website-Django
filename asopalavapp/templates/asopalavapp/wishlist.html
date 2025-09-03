@@ -1,0 +1,30 @@
+{% extends "asopalavapp/home.html" %}
+{% block title %}My Wishlist{% endblock %}
+{% block homeService %}{% endblock homeService %}
+{% block content %}
+<div class="container py-5">
+    <h3 class="mb-4 maintext">My Wishlist</h2>
+    <div class="row">
+  {% for item in wishlist_items %}
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card">
+        <img src="{{ item.product.image.url }}" class="card-img-top" alt="{{ item.product.name }}" style="height: 500px; object-fit: cover;">
+        <div class="card-body">
+            <h5 class="card-title text-truncate subtext" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
+                {{ item.product.name }}
+            </h5>
+            <p class="card-text">${{ item.product.price }}</p>
+            <a href="{% url 'product_detail' item.product.id %}" class="btn btn-dark">View Product</a>
+            <a href="{% url 'remove_from_wishlist' item.product.id %}" class="btn btn-dark">Remove</a>
+        </div>
+        
+      </div>
+    </div>
+    
+  {% empty %}
+    <p>You have no items in your wishlist.</p>
+  {% endfor %}
+</div>
+</div>
+
+{% endblock %}

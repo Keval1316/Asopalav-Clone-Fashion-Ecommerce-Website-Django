@@ -1,0 +1,51 @@
+{% extends "asopalavapp/home.html" %}
+    {% block homeService %}{% endblock homeService %}
+    {% block content %} 
+    <section class="py-5">
+        <div class="container">
+            <h3 class="text-center mb-4 maintext">Select Products from {{ category.name }}</h3>
+            <form method="post">
+                {% csrf_token %}
+                <div class="row">
+                    {% for product in products %}
+                    <div class="col-md-3 col-sm-6 d-flex justify-content-center mb-4">
+                        <div class="card shadow-sm border-0" style="width: 100%; border-radius: 10px; background: #f8f9fa;">
+                            <a href="{% url 'product_detail' product.id %}" class="text-decoration-none">
+                                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 500px; object-fit: cover; border-radius: 10px 10px 0 0;">
+                            </a>
+                            <div class="card-body text-center" style="text-decoration: none; color: black;">
+                                <h5 class="card-title text-truncate subtext" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block;">
+                                    {{ product.name }}
+                                </h5>
+                                <p class="card-text">₹{{ product.price }}</p>
+                                <div class="position-absolute top-0 end-0 p-2">
+                                    <input type="checkbox" name="selected_products" value="{{ product.id }}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success">Add Selected Products</button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <script>
+      // Simple JS to limit selection to 12 checkboxes
+      function limitCheckboxes() {
+        const checkboxes = document.querySelectorAll('input[name="selected_products"]');
+        checkboxes.forEach(cb => {
+          cb.addEventListener('change', function() {
+            const checked = document.querySelectorAll('input[name="selected_products"]:checked');
+            if(checked.length > 12) {
+              alert("You can select maximum 12 products.");
+              this.checked = false;
+            }
+          });
+        });
+      }
+      window.onload = limitCheckboxes;
+    </script>
+    {% endblock content %}

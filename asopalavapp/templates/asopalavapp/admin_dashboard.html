@@ -1,0 +1,49 @@
+{% extends 'asopalavapp/home.html' %}
+{% load static %}
+{% block searchbar %}{% endblock %}
+{% block menu %}{% endblock %}
+{% block homeService %}{% endblock %}
+{% block content %}
+<div class="container mt-5">
+  <h2>Admin Dashboard - Order Management</h2>
+  <div class="mb-3">
+    <a href="{% url 'add_category' %}" class="btn btn-primary me-2">Add Category</a>
+    <a href="{% url 'remove_category_list' %}" class="btn btn-warning me-2">Remove Category</a>
+    <a href="{% url 'add_product' %}" class="btn btn-success me-2">Add Product</a>
+    <a href="{% url 'remove_product_list' %}" class="btn btn-danger">Remove Product</a>
+  </div>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>User</th>
+        <th>Total Price</th>
+        <th>Status</th>
+        <th>Update Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.user.username }}</td>
+        <td>${{ order.total_price }}</td>
+        <td>{{ order.status }}</td>
+        <td>
+          <form method="POST" action="{% url 'update_order_status' order.id %}">
+            {% csrf_token %}
+            <select name="status" class="form-select d-inline-block" style="width:150px;">
+              {% for key, value in order.STATUS_CHOICES %}
+              <option value="{{ key }}" {% if order.status == key %}selected{% endif %}>{{ value }}</option>
+              {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm btn-secondary">Update</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

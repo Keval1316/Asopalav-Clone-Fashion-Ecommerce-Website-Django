@@ -1,0 +1,58 @@
+{% extends 'asopalavapp/home.html' %}
+{% block homeService %}{% endblock homeService %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center mt-5">
+  <div class="card shadow-sm p-4 border-0" style="max-width: 500px; width: 100%; border-radius: 10px; background: #f8f9fa;">
+    
+    <!-- Success Message -->
+    {% if messages %}
+      {% for message in messages %}
+        <div id="success-message" class="alert alert-success text-center" role="alert">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <h2 class="text-center mb-3" style="font-weight: 600; color: #2c3e50;">Payment Details</h2>
+    <p class="text-center text-muted mb-4">Complete your payment for Order <strong>#{{ order.id }}</strong></p>
+    
+    <form method="POST" class="needs-validation" novalidate>
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label" style="font-weight: 500;">Cardholder Name</label>
+        <input type="text" class="form-control p-2" placeholder="Enter name on card" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" style="font-weight: 500;">Card Number</label>
+        <input type="text" class="form-control p-2" placeholder="XXXX XXXX XXXX XXXX" required>
+      </div>
+
+      <div class="row">
+        
+        <div class="col-md-6 mb-3">
+          <label class="form-label" style="font-weight: 500;">CVV</label>
+          <input type="text" class="form-control p-2" placeholder="XXX" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-dark w-100 p-2" style="border-radius: 6px; font-size: 18px;">
+        Proceed to Payment
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- JavaScript to Auto-Dismiss Success Message -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    let successMessage = document.getElementById("success-message");
+    if (successMessage) {
+      setTimeout(() => {
+        successMessage.style.display = "none";
+      }, 3000); // Hide message after 3 seconds
+    }
+  });
+</script>
+{% endblock %}
