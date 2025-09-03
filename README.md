@@ -26,7 +26,6 @@ Asopalav is a Django-based shopping experience with categories, product browsing
 
 
 ## Features & screenshots
-- Login & signup
 
 ## Login & signup
 
@@ -55,8 +54,6 @@ Asopalav is a Django-based shopping experience with categories, product browsing
 ![Login Page](docs/images/Asopalav_Login.png)
 
 
-- Landing sections and Categories navigation
-
 ## Landing sections and Categories navigation
 
 ```markdown
@@ -82,8 +79,6 @@ Asopalav is a Django-based shopping experience with categories, product browsing
 ![Categories](docs/images/Asopalav_CategoryPage.png)
 
 
-- Product listing and detail pages
-
 ## Product listing and detail pages
 
 ```markdown
@@ -108,7 +103,6 @@ Asopalav is a Django-based shopping experience with categories, product browsing
 ## Product Page
 ![Product Page](docs/images/Asopalav_ProductPage1.png)
 
-- Search suggestions (AJAX) on the home page
 
 ## Search suggestions (AJAX) on the home page
 
@@ -157,8 +151,6 @@ Asopalav is a Django-based shopping experience with categories, product browsing
 ![Wishlist Page](docs/images/Asopalav_Wishlist.png)
 
 
-- Cart and checkout
-
 ## Cart and checkout
 
 ```markdown
@@ -182,7 +174,6 @@ Asopalav is a Django-based shopping experience with categories, product browsing
 ## Payment Page
 ![Payment Page](docs/images/Asopalav_Payment.png)
 
-- Orders and history
 
 ## Orders and history
 
@@ -212,8 +203,6 @@ Asopalav is a Django-based shopping experience with categories, product browsing
   - Server-side validation ensures data integrity and prevents tampering.
 ```
 
-- Profile
-
 ## Profile
 
 ```markdown
@@ -240,7 +229,6 @@ Asopalav is a Django-based shopping experience with categories, product browsing
 ## Profile Page
 ![Profile Page](docs/images/Asopalav_Profile.png)
 
-- Admin dashboard (for staff)
 
 ## Admin dashboard (for staff)
 
@@ -282,7 +270,6 @@ Asopalav is a Django-based shopping experience with categories, product browsing
 ## Remove Category Page
 ![Remove Category Page](docs/images/Asopalav_RemoveCategory.png)
 
-- Home Service flow (request, selection, summary)
 
 ## Home Service flow (request, selection, summary)
 
@@ -316,8 +303,6 @@ Asopalav is a Django-based shopping experience with categories, product browsing
 
 ## Selected Product Page
 ![Selected Product Page](docs/images/Asopalav_SelectedProduct.png)
-
-
 
 ```
 
